@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FitLock AI - للتمارين والدراسة"
+            android:textColor="#00E676"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnGrantPermissions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#FF6D00"
+            android:text="1. تفعيل صلاحيات الكاميرا وقفل التطبيقات"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnSelectApps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#2979FF"
+            android:text="2. تحديد التطبيقات الممنوعة وقت التمرين والقراية"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvBlockedCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="التطبيقات المحددة: 0"
+            android:textColor="#BDBDBD" />
+
+        <!-- قسم القراية والتركيز بالكاميرا -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="#1E1E1E"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="وضع القراية والتركيز بالكاميرا"
+                android:textColor="#FFD600"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="يقفل باقي التطبيقات ويراقب تركيزك قدام الكتاب بالكاميرا"
+                android:textColor="#BDBDBD"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etStudyMinutes"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="#2A2A2A"
+                android:hint="مدة القراية بالدقائق (مثلاً: 30)"
+                android:inputType="number"
+                android:paddingHorizontal="12dp"
+                android:text="25"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#888888" />
+
+            <Button
+                android:id="@+id/btnPickStudyTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#455A64"
+                android:text="ضبط ميعاد القراية اليومي (يقفل الجوال تلقائياً)"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/tvStudyScheduleStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="ميعاد القراية: غير محدد"
+                android:textColor="#BDBDBD" />
+
+            <Button
+                android:id="@+id/btnStartStudy"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#FFD600"
+                android:text="ابدأ جلسة القراية الآن (مع قفل التطبيقات)"
+                android:textColor="#000000"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- قسم التمارين -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="#1E1E1E"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="قسم التمارين الرياضية"
+                android:textColor="#00E676"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinnerExercise"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="#2A2A2A" />
+
+            <EditText
+                android:id="@+id/etTargetReps"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="#2A2A2A"
+                android:hint="عدد التكرارات أو الثواني (مثلاً: 15)"
+                android:inputType="number"
+                android:paddingHorizontal="12dp"
+                android:text="10"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#888888" />
+
+            <Button
+                android:id="@+id/btnPickTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#651FFF"
+                android:text="ضبط ميعاد التمرين اليومي"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/tvScheduleStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="ميعاد التمرين: غير محدد"
+                android:textColor="#BDBDBD" />
+
+            <Button
+                android:id="@+id/btnStartWorkout"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#00E676"
+                android:text="ابدأ التمرين الآن بالكاميرا"
+                android:textColor="#000000"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnTestLock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#D50000"
+                android:text="تجربة تفعيل قفل التطبيقات فوراً"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- مفتاح Gemini API -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="إعداد الذكاء الاصطناعي (Gemini API Key)"
+            android:textColor="#00E676"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="#262626"
+            android:hint="الصق مفتاح Gemini API الخاص بك هنا..."
+            android:inputType="textPassword"
+            android:paddingHorizontal="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888" />
+
+        <!-- قسم استخراج الجدول من رابط تيك توك -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="إنشاء جدول من فيديو تيك توك"
+            android:textColor="#00E676"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etTikTokUrl"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="#262626"
+            android:hint="الصق رابط فيديو تيك توك للتمارين هنا..."
+            android:inputType="textUri"
+            android:paddingHorizontal="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888" />
+
+        <Button
+            android:id="@+id/btnAnalyzeTikTok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#FF0050"
+            android:text="تحليل الفيديو وإنشاء الجدول تلقائياً"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTikTokPlanResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#1E1E1E"
+            android:padding="12dp"
+            android:text="الجدول المستخرج من الفيديو سيظهر هنا..."
+            android:textColor="#E0E0E0"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnApplyTikTokPlan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#00E676"
+            android:text="اعتماد الجدول في الكاميرا والقفل"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- قسم المدرب الذكي -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="المدرب الذكي (AI Coach)"
+            android:textColor="#00E676"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etAiGoal"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="#262626"
+            android:hint="اكتب هدفك أو اسأل عن خطة دراسة وتمارين..."
+            android:paddingHorizontal="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888" />
+
+        <Button
+            android:id="@+id/btnAskAi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#00B0FF"
+            android:text="اسأل الذكاء الاصطناعي"
+            android:textColor="#000000" />
+
+        <TextView
+            android:id="@+id/tvAiResponse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            android:background="#1E1E1E"
+            android:padding="12dp"
+            android:text="رد المدرب الذكي سيظهر هنا..."
+            android:textColor="#E0E0E0" />
+
+    </LinearLayout>
+</ScrollView>
